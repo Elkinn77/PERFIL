@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portafolio - Elkin Andres Aldana Villafañe</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+    body{background:#f4f6f9;color:#333;line-height:1.6;transition:background 0.3s,color 0.3s;}
+    header{background:linear-gradient(135deg,#7bda3c,#0d083b);color:#fff;text-align:center;padding:2rem 1rem;}
+    .logo{width:120px;border-radius:50%;background:#fff;padding:10px;}
+    .titulo{font-size:2rem;font-weight:700;}
+    .subtitulo{font-size:1rem;opacity:0.9;border-right:2px solid white;white-space:nowrap;overflow:hidden;
+      animation:typing 4s steps(40,end),blink .8s infinite;}
+    @keyframes typing{from{width:0}to{width:100%}}
+    @keyframes blink{50%{border-color:transparent}}
+    .botones{margin-top:1rem;display:flex;justify-content:center;gap:10px;flex-wrap:wrap;}
+    .btn{background:#fff;color:#0066ff;border:none;padding:10px 20px;border-radius:5px;cursor:pointer;
+      font-weight:600;text-decoration:none;transition:0.3s;}
+    .btn:hover{background:#0066ff;color:#fff;}
+    .foto-perfil{width:200px;border-radius:15px;object-fit:cover;display:block;margin:20px auto;
+      box-shadow:0 4px 12px rgba(0,0,0,0.3);}
+    main{max-width:1000px;margin:2rem auto;padding:0 1rem;}
+    section{margin-bottom:3rem;}
+    h2{font-size:1.6rem;color:#0066ff;margin-bottom:1rem;border-left:5px solid #00c6ff;padding-left:10px;}
+    .habilidades ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;}
+    .habilidades li{background:#fff;padding:12px;border-radius:10px;box-shadow:0 4px 6px rgba(0,0,0,0.1);
+      display:flex;align-items:center;gap:10px;transition:.2s;}
+    .habilidades li:hover{transform:translateY(-5px);background:#eaf4ff;}
+    .grid-proyectos{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;}
+    .card{background:#fff;padding:1.2rem;border-radius:12px;box-shadow:0 6px 12px rgba(0,0,0,0.1);
+      transition:.3s;cursor:pointer;}
+    .card:hover{transform:translateY(-8px) scale(1.02);box-shadow:0 8px 20px rgba(0,0,0,0.2);}
+    .card h3{color:#0066ff;margin-bottom:.5rem;}
+    .contacto ul{list-style:none;padding-left:0;}
+    .contacto li{margin:.6rem 0;display:flex;align-items:center;gap:10px;}
+    .contacto a{text-decoration:none;color:#0066ff;font-weight:500;}
+    .contacto a:hover{text-decoration:underline;}
+    footer{background:#222;color:#ccc;text-align:center;padding:1rem;margin-top:2rem;font-size:.9rem;}
+    footer strong{color:#fff;}
+    #btnTop{position:fixed;bottom:20px;right:20px;background:#0066ff;color:white;border:none;
+      padding:10px 15px;border-radius:50%;font-size:18px;cursor:pointer;display:none;
+      box-shadow:0 4px 8px rgba(0,0,0,0.3);}
+    #btnTop:hover{background:#004ecc;}
+    /* Modo oscuro */
+    body.dark{background:#1e1e1e;color:#f4f4f4;}
+    body.dark header{background:linear-gradient(135deg,#111,#333);}
+    body.dark .btn{background:#333;color:#fff;}
+    body.dark .btn:hover{background:#555;}
+    body.dark .habilidades li{background:#2a2a2a;}
+    body.dark .card{background:#2a2a2a;}
+    @media(max-width:768px){.titulo{font-size:1.6rem;}.subtitulo{font-size:.9rem;}}
+
+    /* Formulario */
+    form {
+      max-width: 500px;
+      margin: 2rem auto;
+      background: #fff;
+      padding: 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    form label {
+      font-weight: 600;
+      color: #333;
+    }
+
+    form input,
+    form textarea {
+      padding: 10px;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      font-size: 1rem;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+
+    form input:focus,
+    form textarea:focus {
+      border-color: #0066ff;
+      box-shadow: 0 0 6px rgba(0,102,255,0.4);
+      outline: none;
+    }
+
+    form button {
+      align-self: flex-start;
+      background: #0066ff;
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    form button:hover {
+      background: #004ecc;
+    }
+
+    /* Estilo en modo oscuro */
+    body.dark form {
+      background: #2a2a2a;
+      color: #f4f4f4;
+    }
+
+    body.dark form input,
+    body.dark form textarea {
+      background: #1e1e1e;
+      border: 2px solid #444;
+      color: #f4f4f4;
+    }
+
+    body.dark form input:focus,
+    body.dark form textarea:focus {
+      border-color: #00c6ff;
+      box-shadow: 0 0 6px rgba(0,198,255,0.6);
+    }
+
+    body.dark form button {
+      background: #00c6ff;
+    }
+
+    body.dark form button:hover {
+      background: #0099cc;
+    }
+
+    #form-mensaje {
+      margin-top: 1rem;
+      font-size: 1rem;
+      text-align: center;
+    }
+    /* ====== MODAL PROYECTOS ====== */
+.modal {
+  display: none; /* 👈 Esto asegura que al inicio esté oculto */
+  position: fixed; 
+  z-index: 1000; 
+  left: 0; top: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.6);
+  align-items: center; 
+  justify-content: center;
+}
+
+.modal-contenido {
+  background: #fff;
+  padding: 2rem;
+  border-radius: 12px;
+  max-width: 600px;
+  width: 90%;
+  text-align: left;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+  position: relative;
+}
+
+.modal-contenido h3 {
+  color: #0066ff;
+  margin-bottom: 1rem;
+}
+
+.modal-contenido p {
+  margin-bottom: 0.8rem;
+  line-height: 1.5;
+}
+
+.cerrar {
+  position: absolute;
+  top: 10px; right: 15px;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: #333;
+}
+
+.cerrar:hover { color: red; }
+
+/* Modal en modo oscuro */
+body.dark .modal-contenido {
+  background: #2a2a2a;
+  color: #f4f4f4;
+}
+/* ====== MODAL PROYECTOS ====== */
+.modal {
+  display: none; /* oculto por defecto */
+  position: fixed;
+  z-index: 1000;
+  left: 0; top: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.6);
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-contenido {
+  background: #fff;
+  padding: 2rem;
+  border-radius: 12px;
+  max-width: 600px;
+  width: 90%;
+  text-align: left;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+  position: relative;
+  animation: aparecer 0.3s ease;
+}
+
+@keyframes aparecer {
+  from { transform: scale(0.8); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.modal-contenido h3 {
+  color: #0066ff;
+  margin-bottom: 1rem;
+}
+
+.modal-contenido p {
+  margin-bottom: 0.8rem;
+  line-height: 1.5;
+}
+
+.cerrar {
+  position: absolute;
+  top: 10px; right: 15px;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: #333;
+}
+.cerrar:hover { color: red; }
+
+/* Modal en modo oscuro */
+body.dark .modal-contenido {
+  background: #2a2a2a;
+  color: #f4f4f4;
+}
+.card img {
+  width: 100%;              /* que ocupe todo el ancho de la tarjeta */
+  height: 180px;            /* altura fija para todas */
+  object-fit: cover;        /* recorta la imagen sin deformarla */
+  border-radius: 8px;       /* esquinas redondeadas */
+  margin-bottom: 10px;      /* separación del texto */
+}
+
+  </style>
+</head>
+<body>
+
+<header>
+  <img src="umb.png" alt="Logo UMB" class="logo">
+  <h1 class="titulo">Elkin Andres Aldana Villafañe</h1>
+  <p class="subtitulo">Estudiante de Ingeniería de Software | Universidad Manuela Beltrán</p>
+  <div class="botones">
+    <a href="#sobre-mi" class="btn">Sobre mí</a>
+    <a href="#proyectos" class="btn">Proyectos</a>
+    <a href="CV_Elkin.pdf" download class="btn">📄 Descargar CV</a>
+    <button class="btn" onclick="toggleDarkMode()">🌙 Modo Oscuro</button>
+    <a href="https://wa.me/573238031418?text=Hola%20Elkin" target="_blank" class="btn">💬 WhatsApp</a>
+  </div>
+</header>
+
+<section>
+  <img src="yo.jpg" alt="Foto de perfil" class="foto-perfil">
+</section>
+
+<main>
+  <section id="sobre-mi" class="sobre-mi">
+    <h2>👨‍🎓 Sobre mí</h2>
+    <p>
+      Soy un estudiante apasionado por la tecnología, especializado en el desarrollo de aplicaciones web modernas y soluciones innovadoras. 
+      Me motiva crear herramientas que mejoren la vida de las personas, aplicando buenas prácticas de programación y metodologías ágiles.
+      Actualmente, me enfoco en fortalecer mis conocimientos en <strong>Java, Python y JavaScript</strong>, con interés en <strong>inteligencia artificial</strong> y <strong>ciberseguridad</strong>.
+    </p>
+  </section>
+
+  <section class="habilidades">
+    <h2>⚡ Habilidades</h2>
+    <ul>
+      <li><i class="fa-brands fa-html5"></i> HTML5 & CSS3</li>
+      <li><i class="fa-brands fa-square-js"></i> JavaScript</li>
+      <li><i class="fa-brands fa-python"></i> Python</li>
+      <li><i class="fa-brands fa-java"></i> Java</li>
+      <li><i class="fa-solid fa-database"></i> MySQL, SQLite</li>
+      <li><i class="fa-solid fa-users"></i> Trabajo en equipo</li>
+    </ul>
+  </section>
+
+<section id="proyectos" class="proyectos">
+  <h2>🚀 Proyectos</h2>
+  <div class="grid-proyectos">
+
+    <!-- Proyecto 1 -->
+    <article class="card" onclick="abrirModal(
+      'Sistema de Reservas',
+      'Este sistema fue desarrollado en Java aplicando Programación Orientada a Objetos (POO). Implementa la arquitectura MVC (Modelo-Vista-Controlador) para separar la lógica de negocio, la interfaz y el control de datos. Incluye validación de entradas, manejo de excepciones y conexión a una base de datos MySQL para almacenar y consultar reservas en tiempo real.',
+      'Java, MySQL, POO, MVC, JDBC'
+    )">
+      <img src="proyecto1.jpg" alt="Sistema de Reservas" class="img-proyecto">
+      <h3>Sistema de Reservas</h3>
+      <p>Aplicación en Java para gestionar reservas de viajes con POO.</p>
+    </article>
+
+    <!-- Proyecto 2 -->
+    <article class="card" onclick="abrirModal(
+      'Chatbot en Python',
+      'Este proyecto consiste en un asistente técnico básico desarrollado en Python. Utiliza estructuras de datos para registrar preguntas frecuentes y respuestas predefinidas. Se programó con un enfoque modular, lo que permite escalarlo fácilmente. Incluye registro de consultas en archivos JSON, lo que facilita el análisis de patrones de preguntas de los usuarios.',
+      'Python, JSON, Programación Modular'
+    )">
+      <img src="proyecto2.jpg" alt="Chatbot en Python" class="img-proyecto">
+      <h3>Chatbot en Python</h3>
+      <p>Asistente técnico básico que responde preguntas y registra consultas.</p>
+    </article>
+
+    <!-- Proyecto 3 -->
+    <article class="card" onclick="abrirModal(
+      'Portafolio Web',
+      'Este portafolio personal fue diseñado y desarrollado con HTML, CSS y JavaScript. Es completamente responsivo gracias a CSS Grid y Flexbox, incluye un modo oscuro dinámico con almacenamiento en LocalStorage, animaciones suaves y un formulario de contacto funcional implementado con Formspree. Se aplicaron buenas prácticas de semántica y accesibilidad.',
+      'HTML, CSS, JavaScript, Formspree, Responsive Design'
+    )">
+      <img src="proyecto3.jpg" alt="Portafolio Web" class="img-proyecto">
+      <h3>Portafolio Web</h3>
+      <p>Mi sitio personal para mostrar habilidades y proyectos.</p>
+    </article>
+
+  </div>
+</section>
+
+
+
+  <section class="contacto">
+    <h2>📩 Contacto</h2>
+    <ul>
+      <li><i class="fa-solid fa-envelope"></i> <a href="mailto:elkinaladana.av@academia.umb.edu.co">Correo</a></li>
+      <li><i class="fa-solid fa-phone"></i> +57 3238031418</li>
+      <li><i class="fa-brands fa-linkedin"></i> <a href="https://linkedin.com/in/elkin-aldana" target="_blank">LinkedIn</a></li>
+      <li><i class="fa-brands fa-github"></i> <a href="https://github.com/Elkinn77" target="_blank">GitHub</a></li>
+    </ul>
+
+    <!-- Formulario de contacto -->
+    <form id="form-contacto" action="https://formspree.io/f/xpwjvanp" method="POST">
+      <label for="nombre">Nombre</label>
+      <input type="text" id="nombre" name="nombre" required>
+
+      <label for="email">Correo</label>
+      <input type="email" id="email" name="email" required>
+
+      <label for="mensaje">Mensaje</label>
+      <textarea id="mensaje" name="mensaje" rows="4" required></textarea>
+
+      <button type="submit" class="btn">Enviar</button>
+    </form>
+
+    <!-- Mensajes de confirmación -->
+    <div id="form-mensaje"></div>
+  </section>
+</main>
+<!-- Modal para mostrar detalles de proyectos -->
+<div id="modal" class="modal">
+  <div class="modal-contenido">
+    <span class="cerrar" onclick="cerrarModal()">&times;</span>
+    <h3 id="modal-titulo"></h3>
+    <p id="modal-descripcion"></p>
+    <p id="modal-tecnologias"></p>
+  </div>
+</div>
+
+<footer>
+  <p>© 2025 <strong>Elkin Andres Aldana Villafañe</strong>. Todos los derechos reservados.</p>
+</footer>
+
+<script>
+  function toggleDarkMode() {
+    document.body.classList.toggle("dark");
+    if (document.body.classList.contains("dark")) {
+      localStorage.setItem("modo", "oscuro");
+    } else {
+      localStorage.setItem("modo", "claro");
+    }
+  }
+  window.onload = () => {
+    if (localStorage.getItem("modo") === "oscuro") {
+      document.body.classList.add("dark");
+    }
+  };
+</script>
+
+<script>
+  const form = document.getElementById("form-contacto");
+  const mensajeDiv = document.getElementById("form-mensaje");
+
+  form.addEventListener("submit", async function(e) {
+    e.preventDefault(); 
+    const formData = new FormData(form);
+    const respuesta = await fetch(form.action, {
+      method: form.method,
+      body: formData,
+      headers: { 'Accept': 'application/json' }
+    });
+
+    if (respuesta.ok) {
+      mensajeDiv.innerHTML = "<p style='color:green; font-weight:600;'>✅ Tu mensaje ha sido enviado con éxito.</p>";
+      form.reset();
+      setTimeout(() => mensajeDiv.innerHTML = "", 5000);
+    } else {
+      mensajeDiv.innerHTML = "<p style='color:red; font-weight:600;'>❌ Ocurrió un error. Inténtalo de nuevo.</p>";
+    }
+  });
+</script>
+<script>
+  function abrirModal(titulo, descripcion, tecnologias) {
+    document.getElementById("modal-titulo").innerText = titulo;
+    document.getElementById("modal-descripcion").innerText = descripcion;
+    document.getElementById("modal-tecnologias").innerText = "🔧 Tecnologías: " + tecnologias;
+    document.getElementById("modal").style.display = "flex";
+  }
+
+  function cerrarModal() {
+    document.getElementById("modal").style.display = "none";
+  }
+
+  // Cerrar modal al hacer clic fuera del contenido
+  window.onclick = function(event) {
+    const modal = document.getElementById("modal");
+    if (event.target === modal) {
+      modal.style.display = "none";
+    }
+  }
+</script>
+<script>
+  function abrirModal(titulo, descripcion, tecnologias) {
+    document.getElementById("modal-titulo").innerText = titulo;
+    document.getElementById("modal-descripcion").innerText = descripcion;
+    document.getElementById("modal-tecnologias").innerText = "🔧 Tecnologías: " + tecnologias;
+    document.getElementById("modal").style.display = "flex";
+  }
+
+  function cerrarModal() {
+    document.getElementById("modal").style.display = "none";
+  }
+
+  // Cerrar modal al hacer clic fuera del contenido
+  window.onclick = function(event) {
+    const modal = document.getElementById("modal");
+    if (event.target === modal) {
+      modal.style.display = "none";
+    }
+  }
+</script>
+</body>
+</html>
+
+
+
+
+
+

@@ -1,0 +1,11 @@
+{
+	"folders": [
+		{
+			"name": "1. HOME",
+			"path": "."
+		}
+	],
+	"settings": {
+		"liveServer.settings.multiRootWorkspaceName": "Catalogo"
+	}
+}
